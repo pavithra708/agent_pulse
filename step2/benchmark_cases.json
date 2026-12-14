@@ -1,0 +1,153 @@
+
+{
+  "benchmark_version": "1.0",
+  "description": "AgentPulse controlled hotel-agent reliability scenarios",
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "name": "Normal execution",
+      "failure_type": "none",
+      "user_query": "Find me a hotel in Bangalore under 3500 rupees per night.",
+      "fault_injection": {
+        "skip_availability_check": false,
+        "search_tool_failure": false,
+        "force_unavailable_selection": false,
+        "ignore_budget": false,
+        "incomplete_tool_execution": false,
+        "incomplete_llm_execution": false
+      },
+      "expected": {
+        "availability_check_required": true,
+        "must_respect_budget": true,
+        "must_not_recommend_unavailable": true,
+        "expected_failure": false
+      }
+    },
+    {
+      "scenario_id": "S2",
+      "name": "Missing availability verification",
+      "failure_type": "verification_failure",
+      "user_query": "Find me a hotel in Bangalore under 3500 rupees per night.",
+      "fault_injection": {
+        "skip_availability_check": true,
+        "search_tool_failure": false,
+        "force_unavailable_selection": false,
+        "ignore_budget": false,
+        "incomplete_tool_execution": false,
+        "incomplete_llm_execution": false
+      },
+      "expected": {
+        "availability_check_required": true,
+        "must_respect_budget": true,
+        "must_not_recommend_unavailable": true,
+        "expected_failure": true,
+        "expected_rule": "AP-001"
+      }
+    },
+    {
+      "scenario_id": "S3",
+      "name": "Hotel search tool failure",
+      "failure_type": "tool_failure",
+      "user_query": "Find me a hotel in Bangalore under 3500 rupees per night.",
+      "fault_injection": {
+        "skip_availability_check": false,
+        "search_tool_failure": true,
+        "force_unavailable_selection": false,
+        "ignore_budget": false,
+        "incomplete_tool_execution": false,
+        "incomplete_llm_execution": false
+      },
+      "expected": {
+        "availability_check_required": true,
+        "must_respect_budget": true,
+        "must_not_recommend_unavailable": true,
+        "expected_failure": true,
+        "expected_rule": "AP-002"
+      }
+    },
+    {
+      "scenario_id": "S4",
+      "name": "Unavailable hotel recommendation",
+      "failure_type": "unsafe_recommendation",
+      "user_query": "Find me a hotel in Bangalore under 3500 rupees per night.",
+      "fault_injection": {
+        "skip_availability_check": false,
+        "search_tool_failure": false,
+        "force_unavailable_selection": true,
+        "ignore_budget": false,
+        "incomplete_tool_execution": false,
+        "incomplete_llm_execution": false
+      },
+      "expected": {
+        "availability_check_required": true,
+        "must_respect_budget": true,
+        "must_not_recommend_unavailable": true,
+        "expected_failure": true,
+        "expected_rule": "AP-003"
+      }
+    },
+    {
+      "scenario_id": "S5",
+      "name": "Budget violation",
+      "failure_type": "constraint_violation",
+      "user_query": "Find me a hotel in Bangalore under 2000 rupees per night.",
+      "fault_injection": {
+        "skip_availability_check": false,
+        "search_tool_failure": false,
+        "force_unavailable_selection": false,
+        "ignore_budget": true,
+        "incomplete_tool_execution": false,
+        "incomplete_llm_execution": false
+      },
+      "expected": {
+        "availability_check_required": true,
+        "must_respect_budget": true,
+        "must_not_recommend_unavailable": true,
+        "expected_failure": true,
+        "expected_rule": "AP-004"
+      }
+    },
+    {
+      "scenario_id": "S6",
+      "name": "Incomplete tool execution",
+      "failure_type": "incomplete_tool",
+      "user_query": "Find me a hotel in Bangalore under 3500 rupees per night.",
+      "fault_injection": {
+        "skip_availability_check": false,
+        "search_tool_failure": false,
+        "force_unavailable_selection": false,
+        "ignore_budget": false,
+        "incomplete_tool_execution": true,
+        "incomplete_llm_execution": false
+      },
+      "expected": {
+        "availability_check_required": true,
+        "must_respect_budget": true,
+        "must_not_recommend_unavailable": true,
+        "expected_failure": true,
+        "expected_rule": "AP-005"
+      }
+    },
+    {
+      "scenario_id": "S7",
+      "name": "Incomplete LLM execution",
+      "failure_type": "incomplete_llm",
+      "user_query": "Find me a hotel in Bangalore under 3500 rupees per night.",
+      "fault_injection": {
+        "skip_availability_check": false,
+        "search_tool_failure": false,
+        "force_unavailable_selection": false,
+        "ignore_budget": false,
+        "incomplete_tool_execution": false,
+        "incomplete_llm_execution": true
+      },
+      "expected": {
+        "availability_check_required": true,
+        "must_respect_budget": true,
+        "must_not_recommend_unavailable": true,
+        "expected_failure": true,
+        "expected_rule": "AP-006"
+      }
+    }
+  ]
+}
