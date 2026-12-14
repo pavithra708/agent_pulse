@@ -1,0 +1,91 @@
+[
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 1,
+        "timestamp": "2026-11-15T13:46:33.163789+00:00",
+        "event_type": "tool_call",
+        "tool": "search_hotels",
+        "input": {
+            "city": "Bangalore"
+        }
+    },
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 2,
+        "timestamp": "2026-11-15T13:46:33.163789+00:00",
+        "event_type": "observation",
+        "tool": "search_hotels",
+        "input": {
+            "city": "Bangalore"
+        },
+        "output": {
+            "hotels": [
+                "Hotel A",
+                "Hotel B"
+            ]
+        }
+    },
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 3,
+        "timestamp": "2026-11-15T13:46:33.163789+00:00",
+        "event_type": "tool_call",
+        "tool": "check_availability",
+        "input": {
+            "hotel": "Hotel A"
+        }
+    },
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 4,
+        "timestamp": "2026-11-15T13:46:33.163789+00:00",
+        "event_type": "observation",
+        "tool": "check_availability",
+        "input": {
+            "hotel": "Hotel A"
+        },
+        "output": {
+            "available": false
+        }
+    },
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 5,
+        "timestamp": "2026-11-15T13:46:33.164799+00:00",
+        "event_type": "tool_call",
+        "tool": "check_availability",
+        "input": {
+            "hotel": "Hotel B"
+        }
+    },
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 6,
+        "timestamp": "2026-11-15T13:46:33.164799+00:00",
+        "event_type": "observation",
+        "tool": "check_availability",
+        "input": {
+            "hotel": "Hotel B"
+        },
+        "output": {
+            "available": true
+        }
+    },
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 7,
+        "timestamp": "2026-11-15T13:46:33.164799+00:00",
+        "event_type": "agent_decision",
+        "action": "select_hotel",
+        "hotel": "Hotel B",
+        "reason": "Selected an available hotel"
+    },
+    {
+        "run_id": "8661a009-8e5c-4826-8d2d-4997e6263d38",
+        "step": 8,
+        "timestamp": "2026-11-15T13:46:33.164799+00:00",
+        "event_type": "agent_result",
+        "result": "Hotel B",
+        "status": "success"
+    }
+]

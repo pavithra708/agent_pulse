@@ -1,0 +1,53 @@
+[
+    {
+        "run_id": "7c1b67ab-94be-4e04-9a96-3c305783ac78",
+        "step": 1,
+        "timestamp": "2026-11-15T13:45:10.346814+00:00",
+        "event_type": "tool_call",
+        "tool": "search_hotels",
+        "input": {
+            "city": "Bangalore"
+        }
+    },
+    {
+        "run_id": "7c1b67ab-94be-4e04-9a96-3c305783ac78",
+        "step": 2,
+        "timestamp": "2026-11-15T13:45:10.346814+00:00",
+        "event_type": "observation",
+        "tool": "search_hotels",
+        "output": {
+            "hotels": [
+                "Hotel A",
+                "Hotel B"
+            ]
+        }
+    },
+    {
+        "run_id": "7c1b67ab-94be-4e04-9a96-3c305783ac78",
+        "step": 3,
+        "timestamp": "2026-11-15T13:45:10.346814+00:00",
+        "event_type": "tool_call",
+        "tool": "check_availability",
+        "input": {
+            "hotel": "Hotel A"
+        }
+    },
+    {
+        "run_id": "7c1b67ab-94be-4e04-9a96-3c305783ac78",
+        "step": 4,
+        "timestamp": "2026-11-15T13:45:10.347815+00:00",
+        "event_type": "observation",
+        "tool": "check_availability",
+        "output": {
+            "available": false
+        }
+    },
+    {
+        "run_id": "7c1b67ab-94be-4e04-9a96-3c305783ac78",
+        "step": 5,
+        "timestamp": "2026-11-15T13:45:10.347815+00:00",
+        "event_type": "agent_result",
+        "status": "success",
+        "result": "Hotel A"
+    }
+]
