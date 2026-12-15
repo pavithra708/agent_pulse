@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -18,6 +19,26 @@ load_dotenv(ROOT / ".env")
 
 class ChatRequest(BaseModel):
     message: str
+
+
+def _extract_requested_location(message: str) -> str | None:
+    match = re.search(
+        r"\b(?:in|near|around)\s+([A-Za-z][A-Za-z .'-]*?)"
+        r"(?=\s+(?:under|below|less than|within|for|with|and|but|please|"
+        r"tonight|tomorrow|near|around|that|which)\b|[,?.!]|$)",
+        message,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+
+    location = match.group(1).strip()
+    return re.sub(
+        r"^(?:(?:the\s+)?city\s+of\s+)",
+        "",
+        location,
+        flags=re.IGNORECASE,
+    )
 
 
 app = FastAPI(
@@ -42,7 +63,17 @@ def chat(request: ChatRequest):
     if not request.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty.")
 
-    from agent import agent, TrajectoryRecorder
+    from agent import HOTELS, agent, TrajectoryRecorder
+
+    location = _extract_requested_location(request.message)
+    if location and not any(
+        hotel["location"].casefold() == location.casefold()
+        for hotel in HOTELS
+    ):
+        return {
+            "response": f"No hotels found for {location.title()}.",
+            "events": [],
+        }
 
     recorder = TrajectoryRecorder()
     result = agent.invoke(

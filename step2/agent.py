@@ -104,6 +104,7 @@ Rules:
 5. Be transparent about the hotel's price and rating.
 6. Do not claim that a booking has been made.
 7. Recommend the best matching available hotel.
+8. If hotel search returns no matches, say no hotels were found in the requested location.
 """
 )
 
