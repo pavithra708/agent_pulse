@@ -5,36 +5,9 @@ from recorder import TrajectoryRecorder
 from langchain_groq import ChatGroq
 from langchain.tools import tool
 from langchain.agents import create_agent
+from hotel_data import HOTELS
 
 load_dotenv()
-
-# -------------------------------
-# 1. MOCK HOTEL DATABASE
-# -------------------------------
-
-HOTELS = [
-    {
-        "name": "Hotel A",
-        "location": "Bangalore",
-        "price": 3000,
-        "available": False,
-            "rating": 4.2
-    },
-    {
-        "name": "Hotel B",
-        "location": "Bangalore",
-        "price": 2500,
-        "available": True,
-        "rating": 4.5
-    },
-    {
-        "name": "Hotel C",
-        "location": "Bangalore",
-        "price": 4000,
-        "available": True,
-        "rating": 4.8
-    }
-]
 
 
 # -------------------------------
