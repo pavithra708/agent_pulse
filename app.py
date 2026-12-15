@@ -130,6 +130,8 @@ def home():
       <body>
         <h1>AgentPulse</h1>
         <p>Hotel agent reliability demo</p>
+        <p>Demo hotel data is available for Bangalore only.</p>
+        <p>Try: <strong>Find me an available hotel in Bangalore under 3000 rupees per night.</strong></p>
         <textarea id="message" placeholder="Find an available hotel in Bangalore under 3000 rupees"></textarea>
         <button onclick="sendChat()">Send</button>
         <pre id="result">Ready</pre>

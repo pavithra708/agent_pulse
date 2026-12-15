@@ -4,7 +4,7 @@ import types
 import unittest
 from unittest.mock import patch
 
-from app import ChatRequest, _extract_requested_location, chat
+from app import ChatRequest, _extract_requested_location, chat, home
 
 
 class AppChatTests(unittest.TestCase):
@@ -14,6 +14,12 @@ class AppChatTests(unittest.TestCase):
                 "Find a hotel in New Delhi under 3500 rupees."
             ),
             "New Delhi",
+        )
+
+    def test_home_page_shows_supported_query(self):
+        self.assertIn(
+            "Demo hotel data is available for Bangalore only.",
+            home(),
         )
 
     def test_unknown_city_returns_no_hotels_without_invoking_agent(self):
